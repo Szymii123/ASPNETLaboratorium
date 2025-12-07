@@ -28,7 +28,7 @@ public class HomeController : Controller
         return View();
     }
     
-    public IActionResult Calculator(Operator op, double? a, double? b)
+    public IActionResult Calculator(Operators op, double? a, double? b)
     {
         ViewBag.Op = op;
         ViewBag.A = a;
@@ -44,16 +44,16 @@ public class HomeController : Controller
 
         switch (op)
         {
-            case Operator.Add:
+            case Operators.Add:
                 result = a.Value + b.Value;
                 break;
-            case Operator.Sub:
+            case Operators.Sub:
                 result = a.Value - b.Value;
                 break;
-            case Operator.Mul:
+            case Operators.Mul:
                 result = a.Value * b.Value;
                 break;
-            case Operator.Div:
+            case Operators.Div:
                 result = a.Value / b.Value;
                 break;
             default:

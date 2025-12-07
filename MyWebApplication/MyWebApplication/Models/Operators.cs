@@ -1,6 +1,6 @@
 namespace MyWebApplication.Models;
 
-public enum Operator
+public enum Operators
 {
     Unknown, Add, Mul, Sub, Div
 }
