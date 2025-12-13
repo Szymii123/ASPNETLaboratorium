@@ -11,11 +11,12 @@ public class MemoryPhotoService : IPhotoService
         _timeProvider = timeProvider;
     }
 
-    public void AddPhoto(Photo photo)
+    public int AddPhoto(Photo photo)
     {
         photo.Created = _timeProvider.GetCurrent();
         photo.Id = ++id;
         _items.Add(photo.Id, photo);
+        return photo.Id;
     }
 
     public bool DeletePhotoById(int id)

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace MyWebApplication.Models;
+namespace Data.Entities;
 
 public enum Priority
 {

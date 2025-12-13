@@ -1,4 +1,4 @@
-@using MyWebApplication.Models
+@using Data.Entities
 @model List<Photo>
 
 @{
@@ -21,6 +21,7 @@
             <th>@Html.DisplayNameFor(model => model[0].Hour)</th>
             <th>@Html.DisplayNameFor(model => model[0].Author)</th>
             <th>@Html.DisplayNameFor(model => model[0].Camera)</th>
+            <th>@Html.DisplayNameFor(model => model[0].Description)</th>
             <th>@Html.DisplayNameFor(model => model[0].Resolution)</th>
             <th>@Html.DisplayNameFor(model => model[0].Format)</th>
             <th>@Html.DisplayNameFor(model => model[0].Priority)</th>
@@ -35,6 +36,7 @@
                 <td>@item.Hour</td>
                 <td>@item.Author</td>
                 <td>@item.Camera</td>
+                <td>@item.Description</td>
                 <td>@item.Resolution</td>
                 <td>@item.Format</td>
                 <td>@item.Priority.GetDisplayName()</td>

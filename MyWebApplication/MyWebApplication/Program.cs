@@ -1,3 +1,4 @@
+using Data;
 using MyWebApplication.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,6 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<IPhotoService, MemoryPhotoService>();
 builder.Services.AddSingleton<IDateTimeProvider, CurrentDateTimeProvider>();
+builder.Services.AddDbContext<AppDbContext>();
+builder.Services.AddTransient<IPhotoService, EFPhotoService>();
 
 var app = builder.Build();
 

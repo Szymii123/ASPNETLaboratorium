@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Data.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MyWebApplication.Models;
