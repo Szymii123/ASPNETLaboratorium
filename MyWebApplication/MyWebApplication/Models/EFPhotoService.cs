@@ -41,14 +41,31 @@ public class EFPhotoService : IPhotoService
         return true;
     }
 
-    public List<Photo> GetPhotos()
+    public PagedPhotos GetPhotos(int page = 1)
     {
-        return _context.Photos.Include(e => e.Author).Select(e => PhotoMapper.FromEntity(e)).ToList(); ;
+        var totalItems = _context.Photos.Count();
+        var totalPages = (int)Math.Ceiling(totalItems / 10.0);
+        
+        var photos = _context.Photos
+            .Include(e => e.Author)
+            .Skip((page - 1) * 10)
+            .Take(10)
+            .Select(e => PhotoMapper.FromEntity(e)).ToList(); 
+        
+        return new PagedPhotos()
+        {
+            TotalItems = totalItems,
+            TotalPages = totalPages,
+            Photos = photos,
+            CurrentPage = page,
+        };
     }
 
     public Photo? GetPhotoById(int id)
     {
-        return PhotoMapper.FromEntity(_context.Photos.Include(e => e.Author).FirstOrDefault(e => e.Id == id));
+        return PhotoMapper.FromEntity(_context.Photos
+            .Include(e => e.Author)
+            .FirstOrDefault(e => e.Id == id));
     }
 
     public List<AuthorEntity> GetAllAuthors()

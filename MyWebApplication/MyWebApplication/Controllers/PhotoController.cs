@@ -12,9 +12,12 @@ public class PhotoController : Controller
         _photoService = photoService;
     }
 
-    public IActionResult Index()
+    public IActionResult Index([FromQuery] int page)
     {
-        return View(_photoService.GetPhotos());
+        if(page < 1)
+            RedirectToAction("Index", new {Page=1});
+        
+        return View(_photoService.GetPhotos(page));
     }
 
     private List<SelectListItem> GetSelectListItem()
@@ -38,7 +41,7 @@ public class PhotoController : Controller
         if (ModelState.IsValid)
         {
            _photoService.AddPhoto(photo);
-            return RedirectToAction("Index");
+            return RedirectToAction("Index", new {Page=1});
         } else {
             photo.Authors = GetSelectListItem();
             return View(photo); 
@@ -71,13 +74,12 @@ public class PhotoController : Controller
     public IActionResult Edit(int id, Photo model)
     {
         ModelState.Remove(nameof(Photo.Id));
-        ModelState.Remove(nameof(Photo.Author));
         
         if (ModelState.IsValid)
         {
             bool result = _photoService.UpdatePhoto(model);
             if(result)
-                return RedirectToAction("Index");
+                return RedirectToAction("Index", new {Page=1});
 
             return NotFound();
         }

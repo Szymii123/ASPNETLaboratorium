@@ -7,7 +7,7 @@ public interface IPhotoService
     int AddPhoto(Photo photo);
     bool DeletePhotoById(int id);
     bool UpdatePhoto(Photo photo);
-    List<Photo> GetPhotos();
+    PagedPhotos GetPhotos(int page);
     Photo? GetPhotoById(int id);
     List<AuthorEntity> GetAllAuthors();
 }

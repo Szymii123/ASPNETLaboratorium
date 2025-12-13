@@ -41,6 +41,7 @@ public class Photo
     public string Format { get; set; }
     [Display(Name = "Priorytet")]
     public Priority Priority { get; set; }
+    [ValidateNever]
     public Author Author {get; set;}
     [HiddenInput]
     public DateTime Created  { get; set; }

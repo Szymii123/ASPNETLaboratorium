@@ -42,9 +42,19 @@ public class MemoryPhotoService : IPhotoService
         }
     }
 
-    public List<Photo> GetPhotos()
+    public PagedPhotos GetPhotos(int page = 1)
     {
-        return _items.Values.ToList();
+        var photos =  _items.Values.ToList();
+        var totalPhotos = photos.Count;
+        var totalPages =  (int)Math.Ceiling(totalPhotos / 10.0);
+
+        return new PagedPhotos()
+        {
+            TotalPages = totalPages,
+            TotalItems = totalPhotos,
+            Photos = photos,
+            CurrentPage = page
+        };
     }
 
     public Photo? GetPhotoById(int id)
