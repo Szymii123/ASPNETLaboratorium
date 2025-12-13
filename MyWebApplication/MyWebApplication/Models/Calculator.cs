@@ -1,10 +1,15 @@
 
+using System.ComponentModel.DataAnnotations;
+
 namespace MyWebApplication.Models;
 
 public class Calculator
 {
+    [Display(Name = "Operator")]
     public Operators? Operator { get; set; }
+    [Display(Name = "X")]
     public double? X { get; set; }
+    [Display(Name = "Y")]
     public double? Y { get; set; }
 
     public String Op

@@ -5,11 +5,15 @@ namespace MyWebApplication.Controllers;
 
 public class PhotoController : Controller
 {
-    static Dictionary<int, Photo> _photos = new Dictionary<int, Photo>();
-    
+    private readonly IPhotoService _photoService;
+    public PhotoController(IPhotoService photoService)
+    {
+        _photoService = photoService;
+    }
+
     public IActionResult Index()
     {
-        return View(_photos);
+        return View(_photoService.GetPhotos());
     }
     
     [HttpGet]
@@ -22,10 +26,7 @@ public class PhotoController : Controller
     {
         if (ModelState.IsValid)
         {
-            int id = _photos.Keys.Count != 0 ? _photos.Keys.Max() : 0;
-            photo.Id = id + 1;
-            _photos.Add(photo.Id, photo);
-
+           _photoService.AddPhoto(photo);
             return RedirectToAction("Index");
         } else {
             return View(photo); 
@@ -35,26 +36,21 @@ public class PhotoController : Controller
     [HttpGet]
     public IActionResult Details(int id)
     {
-        if (_photos.TryGetValue(id, out var photo))
-        {
-            return View(photo);
-        }
+        Photo photo = _photoService.GetPhotoById(id);
+        if (photo == null)
+            return NotFound();
 
-        return NotFound();
+        return View(photo);
     }
     
     [HttpGet]
     public IActionResult Edit(int id)
     {
-    
-        if (_photos.Keys.Contains(id))
-        {
-            return View(_photos[id]);
-        }
-        else
-        {
+        Photo photo = _photoService.GetPhotoById(id);
+        if (photo == null)
             return NotFound();
-        };
+
+        return View(photo);
     }
     
     [HttpPost]
@@ -64,14 +60,9 @@ public class PhotoController : Controller
 
         if (ModelState.IsValid)
         {
-            if (_photos.ContainsKey(id))
-            {
-                model.Id = id;
-            
-                _photos[id] = model;
-
+            bool result = _photoService.UpdatePhoto(model);
+            if(result)
                 return RedirectToAction("Index");
-            }
 
             return NotFound();
         }
@@ -82,22 +73,20 @@ public class PhotoController : Controller
     [HttpGet]
     public IActionResult Delete(int id)
     {
-        if (_photos.TryGetValue(id, out var photo))
-        {
-            return View(photo);
-        }
+        Photo photo = _photoService.GetPhotoById(id);
+        if (photo == null)
+            return NotFound();
 
-        return NotFound();
+        return View(photo);
     }
   
     [HttpPost, ActionName("Delete")]
     public IActionResult DeleteConfirmed(int id)
     {
-        if (_photos.ContainsKey(id))
-        {
-            _photos.Remove(id);
-        }
-
-        return RedirectToAction("Index");
+        bool result = _photoService.DeletePhotoById(id);
+        if(result)
+         return RedirectToAction("Index");
+            
+        return NotFound();
     }
 }

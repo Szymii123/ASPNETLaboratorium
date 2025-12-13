@@ -48,6 +48,14 @@
         <input asp-for="Resolution" class="form-control" />
         <span class="text-danger" asp-validation-for="Resolution"></span>
     </div>
+    
+    <div>
+        <label asp-for="Priority"></label>
+        <div>
+            <span asp-validation-for="Priority" class="text-danger"></span>
+        </div>
+        <select class="form-control mb-3" asp-for="Priority" asp-items="@Html.GetEnumSelectList<Priority>()"></select>
+    </div>
 
     <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
     <a class="btn btn-secondary" asp-action="Index">Anuluj</a>

@@ -1,7 +1,11 @@
+using MyWebApplication.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddSingleton<IPhotoService, MemoryPhotoService>();
+builder.Services.AddSingleton<IDateTimeProvider, CurrentDateTimeProvider>();
 
 var app = builder.Build();
 

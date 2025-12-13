@@ -1,6 +1,12 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace MyWebApplication.Models;
 
 public enum Operators
 {
-    Unknown, Add, Mul, Sub, Div
+    [Display(Name = "Nieznany")]Unknown,
+    [Display(Name = "+")]Add,
+    [Display(Name = "*")]Mul, 
+    [Display(Name = "-")]Sub,
+    [Display(Name = "/")]Div
 }

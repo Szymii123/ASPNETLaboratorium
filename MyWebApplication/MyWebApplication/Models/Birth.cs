@@ -1,8 +1,12 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace MyWebApplication.Models;
 
 public class Birth
 {
+    [Display(Name = "Imię")]
     public string? Name { get; set; }
+    [Display(Name = "Data urodzin")]
     public DateTime? Date { get; set; }
         
         

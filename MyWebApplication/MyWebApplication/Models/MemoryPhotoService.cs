@@ -1,0 +1,54 @@
+namespace MyWebApplication.Models;
+
+public class MemoryPhotoService : IPhotoService
+{
+    private readonly IDateTimeProvider _timeProvider;
+    private Dictionary<int, Photo> _items = new Dictionary<int, Photo>();
+    private int id = 0;
+
+    public MemoryPhotoService(IDateTimeProvider timeProvider)
+    {
+        _timeProvider = timeProvider;
+    }
+
+    public void AddPhoto(Photo photo)
+    {
+        photo.Created = _timeProvider.GetCurrent();
+        photo.Id = ++id;
+        _items.Add(photo.Id, photo);
+    }
+
+    public bool DeletePhotoById(int id)
+    {
+        if (_items.ContainsKey(id)){
+            _items.Remove(id);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public bool UpdatePhoto(Photo photo)
+    {
+        if (_items.ContainsKey(photo.Id)){
+            _items[id] = photo;
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public List<Photo> GetPhotos()
+    {
+        return _items.Values.ToList();
+    }
+
+    public Photo? GetPhotoById(int id)
+    {
+        if (_items.ContainsKey(id)){
+            return _items[id];
+        } else {
+            return null;
+        }
+    }
+}

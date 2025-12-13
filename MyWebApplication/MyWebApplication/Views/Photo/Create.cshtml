@@ -10,45 +10,53 @@
     <div asp-validation-summary="All" class="text-danger"></div>
 
     <div class="mb-3">
-        <label asp-for="Author"> Nazwa Autora</label>
+        <label asp-for="Author"></label>
         <input asp-for="Author" class="form-control" />
         <span class="text-danger" asp-validation-for="Author"></span>
     </div>
 
     <div class="mb-3">
-        <label class="form-label" asp-for="Hour"> Godzina</label>
+        <label class="form-label" asp-for="Hour"></label>
         <input class="form-control" asp-for="Hour" />
         <span class="text-danger" asp-validation-for="Hour"></span>
     </div>
     
     <div class="mb-3">
-        <label class="form-label" asp-for="Camera"> Kamera</label>
+        <label class="form-label" asp-for="Camera"></label>
         <input class="form-control" asp-for="Camera" />
         <span class="text-danger" asp-validation-for="Camera"></span>
     </div>
     
     <div class="mb-3">
-        <label class="form-label" asp-for="Data"> Data</label>
+        <label class="form-label" asp-for="Data"></label>
         <input class="form-control" asp-for="Data" />
         <span class="text-danger" asp-validation-for="Data"></span>
     </div>
 
     <div class="mb-3">
-        <label class="form-label" asp-for="Description"> Opis</label>
+        <label class="form-label" asp-for="Description"></label>
         <input class="form-control" asp-for="Description" />
         <span class="text-danger" asp-validation-for="Description"></span>
     </div>
     
     <div class="mb-3">
-        <label class="form-label" asp-for="Format"> Format</label>
+        <label class="form-label" asp-for="Format"></label>
         <input class="form-control" asp-for="Format" />
         <span class="text-danger" asp-validation-for="Format"></span>
     </div>
     
     <div class="mb-3">
-        <label class="form-label" asp-for="Resolution"> Rozdzielczość</label>
+        <label class="form-label" asp-for="Resolution"></label>
         <input class="form-control" asp-for="Resolution" />
         <span class="text-danger" asp-validation-for="Resolution"></span>
+    </div>
+    
+    <div>
+        <label asp-for="Priority"></label>
+        <div>
+            <span asp-validation-for="Priority" class="text-danger"></span>
+        </div>
+        <select class="form-control mb-3" asp-for="Priority" asp-items="@Html.GetEnumSelectList<Priority>()"></select>
     </div>
     
     <div class="mb-3">
