@@ -10,10 +10,9 @@
 <form asp-action="Create" method="post">
     <div asp-validation-summary="All" class="text-danger"></div>
 
-    <div class="mb-3">
-        <label asp-for="Author"></label>
-        <input asp-for="Author" class="form-control" />
-        <span class="text-danger" asp-validation-for="Author"></span>
+    <div class="form-group mb-3">
+        <label class="form-label" asp-for="AuthorId">Autor</label>
+        <select class="form-control" asp-for="AuthorId" asp-items="@Model.Authors"></select>
     </div>
 
     <div class="mb-3">

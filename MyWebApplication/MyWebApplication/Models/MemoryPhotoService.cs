@@ -1,3 +1,6 @@
+using Data;
+using Data.Entities;
+
 namespace MyWebApplication.Models;
 
 public class MemoryPhotoService : IPhotoService
@@ -51,5 +54,29 @@ public class MemoryPhotoService : IPhotoService
         } else {
             return null;
         }
+    }
+
+    public List<AuthorEntity> GetAllAuthors()
+    {
+        return new List<AuthorEntity>()
+            {
+                new AuthorEntity()
+                {
+                    Id = 1,
+                    Name = "name1",
+                    Surname = "surname1",
+                    Photos = new HashSet<PhotoEntity>(),
+                    Age = 30,
+                    Address = new Address()
+                    {
+                        City = "city",
+                        Street = "street",
+                        PostalCode = "postalcode",
+                        Region = "region",
+                    }
+                    
+                }
+                
+            };
     }
 }

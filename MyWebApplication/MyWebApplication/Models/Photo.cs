@@ -1,6 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using Data.Entities;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace MyWebApplication.Models;
 
@@ -28,10 +30,6 @@ public class Photo
     [Display(Name = "Aparat / Kamera")]
     public string Camera { get; set; }
 
-    [Required(ErrorMessage = "Podaj autora zdjęcia")]
-    [Display(Name = "Autor")]
-    public string Author { get; set; }
-
     [Required(ErrorMessage = "Podaj rozdzielczość, np. 1920x1080")]
     [RegularExpression(@"^\d{3,5}x\d{3,5}$", ErrorMessage = "Podaj rozdzielczość w formacie np. 1920x1080")]
     [Display(Name = "Rozdzielczość")]
@@ -43,6 +41,11 @@ public class Photo
     public string Format { get; set; }
     [Display(Name = "Priorytet")]
     public Priority Priority { get; set; }
+    public Author Author {get; set;}
     [HiddenInput]
     public DateTime Created  { get; set; }
+    [HiddenInput]
+    public int AuthorId { get; set; }
+    [ValidateNever]
+    public List<SelectListItem> Authors { get; set; }
 }

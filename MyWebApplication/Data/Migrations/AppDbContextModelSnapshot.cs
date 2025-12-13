@@ -17,16 +17,56 @@ namespace Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.11");
 
+            modelBuilder.Entity("Data.Entities.AuthorEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Age")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Surname")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Authors");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 101,
+                            Age = 35,
+                            Name = "name1",
+                            Surname = "surname1"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Age = 50,
+                            Name = "name2",
+                            Surname = "surname2"
+                        });
+                });
+
             modelBuilder.Entity("Data.Entities.PhotoEntity", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Author")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                    b.Property<int>("AuthorId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(101);
 
                     b.Property<string>("Camera")
                         .IsRequired()
@@ -61,13 +101,15 @@ namespace Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AuthorId");
+
                     b.ToTable("Photos");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Author = "Autor1",
+                            AuthorId = 101,
                             Camera = "Camera1",
                             Created = new DateTime(2025, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Data = new DateTime(2025, 11, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -80,7 +122,7 @@ namespace Data.Migrations
                         new
                         {
                             Id = 2,
-                            Author = "Autor2",
+                            AuthorId = 102,
                             Camera = "Camera2",
                             Created = new DateTime(2025, 5, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Data = new DateTime(2025, 5, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -90,6 +132,75 @@ namespace Data.Migrations
                             Priority = 1,
                             Resolution = "1280x1024"
                         });
+                });
+
+            modelBuilder.Entity("Data.Entities.AuthorEntity", b =>
+                {
+                    b.OwnsOne("Data.Address", "Address", b1 =>
+                        {
+                            b1.Property<int>("AuthorEntityId")
+                                .HasColumnType("INTEGER");
+
+                            b1.Property<string>("City")
+                                .IsRequired()
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("PostalCode")
+                                .IsRequired()
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("Region")
+                                .IsRequired()
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("Street")
+                                .IsRequired()
+                                .HasColumnType("TEXT");
+
+                            b1.HasKey("AuthorEntityId");
+
+                            b1.ToTable("Authors");
+
+                            b1.WithOwner()
+                                .HasForeignKey("AuthorEntityId");
+
+                            b1.HasData(
+                                new
+                                {
+                                    AuthorEntityId = 101,
+                                    City = "Kraków",
+                                    PostalCode = "31-150",
+                                    Region = "małopolskie",
+                                    Street = "Św. Filipa 17"
+                                },
+                                new
+                                {
+                                    AuthorEntityId = 102,
+                                    City = "Kraków",
+                                    PostalCode = "31-150",
+                                    Region = "małopolskie",
+                                    Street = "Krowoderska 45/6"
+                                });
+                        });
+
+                    b.Navigation("Address")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Data.Entities.PhotoEntity", b =>
+                {
+                    b.HasOne("Data.Entities.AuthorEntity", "Author")
+                        .WithMany("Photos")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+                });
+
+            modelBuilder.Entity("Data.Entities.AuthorEntity", b =>
+                {
+                    b.Navigation("Photos");
                 });
 #pragma warning restore 612, 618
         }

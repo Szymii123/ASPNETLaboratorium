@@ -19,7 +19,7 @@
         <tr>
             <th>@Html.DisplayNameFor(model => model[0].Data)</th>
             <th>@Html.DisplayNameFor(model => model[0].Hour)</th>
-            <th>@Html.DisplayNameFor(model => model[0].Author)</th>
+            <th>@Html.DisplayNameFor(model => model[0].Author.FullName)</th>
             <th>@Html.DisplayNameFor(model => model[0].Camera)</th>
             <th>@Html.DisplayNameFor(model => model[0].Description)</th>
             <th>@Html.DisplayNameFor(model => model[0].Resolution)</th>
@@ -34,7 +34,7 @@
             <tr>
                 <td>@item.Data.ToShortDateString()</td>
                 <td>@item.Hour</td>
-                <td>@item.Author</td>
+                <td>@item.Author.FullName</td>
                 <td>@item.Camera</td>
                 <td>@item.Description</td>
                 <td>@item.Resolution</td>

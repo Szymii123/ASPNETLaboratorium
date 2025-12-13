@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using MyWebApplication.Models;
 
 namespace MyWebApplication.Controllers;
@@ -15,10 +16,20 @@ public class PhotoController : Controller
     {
         return View(_photoService.GetPhotos());
     }
+
+    private List<SelectListItem> GetSelectListItem()
+    {
+        return _photoService
+            .GetAllAuthors()
+            .Select(a => new SelectListItem(){Value = a.Id.ToString(), Text = $"{a.Name} {a.Surname}"})
+            .ToList();
+    }
     
     [HttpGet]
     public IActionResult Create(){
-        return View();
+        Photo photo = new Photo();
+        photo.Authors = GetSelectListItem();
+        return View(photo);
     }
 
     [HttpPost]
@@ -29,6 +40,7 @@ public class PhotoController : Controller
            _photoService.AddPhoto(photo);
             return RedirectToAction("Index");
         } else {
+            photo.Authors = GetSelectListItem();
             return View(photo); 
         }
     }
@@ -50,6 +62,8 @@ public class PhotoController : Controller
         if (photo == null)
             return NotFound();
 
+        photo.Authors = GetSelectListItem();
+
         return View(photo);
     }
     
@@ -57,7 +71,8 @@ public class PhotoController : Controller
     public IActionResult Edit(int id, Photo model)
     {
         ModelState.Remove(nameof(Photo.Id));
-
+        ModelState.Remove(nameof(Photo.Author));
+        
         if (ModelState.IsValid)
         {
             bool result = _photoService.UpdatePhoto(model);
@@ -66,6 +81,8 @@ public class PhotoController : Controller
 
             return NotFound();
         }
+
+        model.Authors = GetSelectListItem();
 
         return View(model);
     }

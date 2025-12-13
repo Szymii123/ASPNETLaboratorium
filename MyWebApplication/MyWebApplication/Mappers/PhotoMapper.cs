@@ -1,4 +1,5 @@
 using Data.Entities;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using MyWebApplication.Models;
 
 namespace MyWebApplication.Mappers;
@@ -14,11 +15,12 @@ public class PhotoMapper
             Hour = entity.Hour,
             Description = entity.Description,
             Camera = entity.Camera,
-            Author = entity.Author,
+            AuthorId = entity.AuthorId,
             Resolution = entity.Resolution,
             Format = entity.Format,
             Priority = entity.Priority,
             Created = entity.Created,
+            Author = new Author(){FullName = $"{entity.Author.Name} {entity.Author.Surname}"},
         };
     }
     
@@ -31,7 +33,7 @@ public class PhotoMapper
             Hour = photo.Hour,
             Description = photo.Description,
             Camera = photo.Camera,
-            Author = photo.Author,
+            AuthorId = photo.AuthorId,
             Resolution = photo.Resolution,
             Format = photo.Format,
             Priority = photo.Priority,

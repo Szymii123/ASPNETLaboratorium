@@ -1,5 +1,6 @@
 using Data;
 using Data.Entities;
+using Microsoft.EntityFrameworkCore;
 using MyWebApplication.Mappers;
 
 namespace MyWebApplication.Models;
@@ -42,11 +43,16 @@ public class EFPhotoService : IPhotoService
 
     public List<Photo> GetPhotos()
     {
-        return _context.Photos.Select(e => PhotoMapper.FromEntity(e)).ToList(); ;
+        return _context.Photos.Include(e => e.Author).Select(e => PhotoMapper.FromEntity(e)).ToList(); ;
     }
 
     public Photo? GetPhotoById(int id)
     {
-        return PhotoMapper.FromEntity(_context.Photos.Find(id));
+        return PhotoMapper.FromEntity(_context.Photos.Include(e => e.Author).FirstOrDefault(e => e.Id == id));
+    }
+
+    public List<AuthorEntity> GetAllAuthors()
+    {
+        return _context.Authors.ToList();
     }
 }

@@ -1,3 +1,5 @@
+using Data.Entities;
+
 namespace MyWebApplication.Models;
 
 public interface IPhotoService
@@ -7,4 +9,5 @@ public interface IPhotoService
     bool UpdatePhoto(Photo photo);
     List<Photo> GetPhotos();
     Photo? GetPhotoById(int id);
+    List<AuthorEntity> GetAllAuthors();
 }

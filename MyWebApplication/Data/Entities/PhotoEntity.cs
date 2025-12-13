@@ -19,11 +19,8 @@ public class PhotoEntity
     [MinLength(2)]
     [Required]
     public string Camera { get; set; }
-    [MaxLength(50)]
-    [MinLength(2)]
-    [Required]
-    public string Author { get; set; }
-
+    public int AuthorId  { get; set; }
+    public AuthorEntity Author { get; set; }
     [Required]
     [RegularExpression(@"^\d{3,5}x\d{3,5}$", ErrorMessage = "Podaj rozdzielczość w formacie np. 1920x1080")]
     public string Resolution { get; set; }
